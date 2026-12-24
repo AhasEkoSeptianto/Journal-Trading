@@ -1,0 +1,13 @@
+{
+  "name": "jurnalprop-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JurnalProp — Prop Firm Trading Journal (Next.js + React + Express + Supabase)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "seed:sql": "node backend/scripts/generateSeedSql.js"
+  }
+}
