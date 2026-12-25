@@ -12,7 +12,7 @@ INSERT INTO public.prop_accounts (
   '11111111-1111-4111-8111-111111111101', 'ftmo', 'FTMO 100K — Phase 1', 'FTMO', '#FTMO-884192',
   'FTMO-Demo2', '1:100', 'challenge', 'Phase 1', 'active',
   100000, 10, 5, 10, 80,
-  4, 1120, '2026-12-02', '05:00 WIB (00:00 waktu server)', 'Fokus pada setup London Sweep dan H1 FVG dengan risiko maksimal 0.5% per posisi.'
+  4, 1120, '2026-12-02', '05:00 WIB (00:00 waktu server)', 'Fokus pada setup Break of Structure, Retest Break of Structure, Supply & Demand, dan Momentum Candle dengan risiko maksimal 0.5% per posisi.'
 ) ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.prop_accounts (
@@ -50,7 +50,7 @@ INSERT INTO public.trades (
   2642.5, 2634, 2666.3, 2666.3,
   0.5, 425, -3.5,
   238, -14, 242, 2.8, 'win', 1140,
-  ARRAY['London Sweep', 'H1 FVG']::text[], 'Tenang & Disiplin',
+  ARRAY['Retest Break of Structure', 'Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'London Sweep H1 FVG, eksekusi disiplin', 'Eksekusi sangat sabar menunggu sweep likuiditas sesi London di area H1 FVG. Tidak menggeser SL dan membiarkan harga menyentuh TP penuh di 2,666.30.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -67,7 +67,7 @@ INSERT INTO public.trades (
   1.0524, 1.0539, 1.04925, 1.04925,
   2, 300, -6,
   31.5, -4.2, 34, 2.1, 'win', 630,
-  ARRAY['Break of Structure', 'Supply / Demand']::text[], 'Tenang & Disiplin',
+  ARRAY['Break of Structure', 'Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A', 'Break of Structure sesi Asia, TP di likuiditas', 'Struktur M15 jelas patah ke bawah, keluar tepat sebelum area demand H4.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -84,7 +84,7 @@ INSERT INTO public.trades (
   21410, 21348, 21534, 21348,
   0.5, 310, -2,
   -62, -62, 18, -1, 'loss', -310,
-  ARRAY['Order Block M15']::text[], 'FOMO',
+  ARRAY['Momentum Candle']::text[], 'FOMO',
   false, true, true, false, true,
   'C', 'Entry terlalu cepat sebelum konfirmasi candle NY', 'Harus menunggu penutupan candle M15 penuh saat pembukaan New York.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -101,7 +101,7 @@ INSERT INTO public.trades (
   1.2586, 1.2607, 1.2544, 1.2607,
   2, 420, -5,
   -21, -21, 9, -1, 'loss', -420,
-  ARRAY['Supply / Demand']::text[], 'Percaya Diri',
+  ARRAY['Supply & Demand']::text[], 'Percaya Diri',
   true, true, true, true, true,
   'A', 'Rejeksi supply harian sesuai rencana', 'Loss sehat sesuai rencana trading. Harga tetap menembus zona supply.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -118,7 +118,7 @@ INSERT INTO public.trades (
   2618, 2611.9, 2637.6, 2637.6,
   0.5, 305, -3.5,
   196, -8, 210, 3.2, 'win', 980,
-  ARRAY['Order Block M15', 'H1 FVG']::text[], 'Tenang & Disiplin',
+  ARRAY['Momentum Candle', 'Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'Pullback sesi NY ke order block M15', 'Reaksi sangat kuat dari OB M15 bertepatan dengan overlap London-NY.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -135,7 +135,7 @@ INSERT INTO public.trades (
   1.0442, 1.0427, 1.0475, 1.0475,
   1.5, 225, -4.5,
   33, -3, 36, 2.2, 'win', 500,
-  ARRAY['London Sweep', 'Break of Structure']::text[], 'Percaya Diri',
+  ARRAY['Retest Break of Structure', 'Break of Structure']::text[], 'Percaya Diri',
   true, true, true, true, true,
   'A', 'Sweep low Asia lalu MSS naik', 'Sangat rapi, risiko kecil dan target tercapai sebelum sesi NY.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -152,7 +152,7 @@ INSERT INTO public.trades (
   21240, 21200, 21336, 21336,
   1, 400, -4,
   96, -11, 108, 2.4, 'win', 960,
-  ARRAY['Order Block M15']::text[], 'Tenang & Disiplin',
+  ARRAY['Momentum Candle']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'NY Open Order Block M15', 'Tunggu likuiditas pembukaan disapu lalu masuk searah tren H4.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -169,7 +169,7 @@ INSERT INTO public.trades (
   1.2535, 1.252, 1.2568, 1.2568,
   1, 150, -3,
   33, -5, 37, 2.2, 'win', 530,
-  ARRAY['London Sweep', 'H1 FVG']::text[], 'Tenang & Disiplin',
+  ARRAY['Retest Break of Structure', 'Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A', 'Konfirmasi H1 FVG sesi London', 'Sesuai trading plan.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -186,7 +186,7 @@ INSERT INTO public.trades (
   2630.5, 2638, 2612.5, 2612.5,
   0.4, 300, -2.8,
   180, -9.5, 192, 2.4, 'win', 400,
-  ARRAY['Supply / Demand', 'Break of Structure']::text[], 'Tenang & Disiplin',
+  ARRAY['Supply & Demand', 'Break of Structure']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'Rejeksi supply H4 setelah sweep high mingguan', 'Sabar menunggu konfirmasi BOS di M5.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -203,7 +203,7 @@ INSERT INTO public.trades (
   153.4, 153.15, 153.95, 153.95,
   1, 165, -3,
   55, -6, 61, 2.2, 'win', 360,
-  ARRAY['Order Block M15']::text[], 'Percaya Diri',
+  ARRAY['Momentum Candle']::text[], 'Percaya Diri',
   true, true, true, true, true,
   'A', 'Continuation tren naik sesi Asia', 'Eksekusi bersih tanpa intervensi manual.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -237,7 +237,7 @@ INSERT INTO public.trades (
   2648, 2639, 2666, 2639,
   0.45, 405, -3,
   -90, -90, 15, -1, 'loss', -415,
-  ARRAY['H1 FVG']::text[], 'Ragu-ragu',
+  ARRAY['Supply & Demand']::text[], 'Ragu-ragu',
   true, false, true, false, true,
   'C', 'Masuk terlalu dekat dengan rilis berita AS', 'Disiplin aturan news window wajib dipatuhi 15 menit sebelum rilis.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -254,7 +254,7 @@ INSERT INTO public.trades (
   2628, 2621, 2647.5, 2647.5,
   0.45, 210, -2,
   195, -6, 202, 2.79, 'win', 885.5,
-  ARRAY['London Sweep', 'H1 FVG']::text[], 'Tenang & Disiplin',
+  ARRAY['Retest Break of Structure', 'Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'Sweep low London sempurna ke FVG H1', 'Setup A+ terbaik minggu ke-3 pada akun The5ers.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -271,7 +271,7 @@ INSERT INTO public.trades (
   1.2695, 1.2715, 1.2655, 1.2655,
   1, 200, -4.5,
   40, -5.5, 44, 2, 'win', 320,
-  ARRAY['Supply / Demand']::text[], 'Tenang & Disiplin',
+  ARRAY['Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A', 'Rejeksi zona supply mingguan', 'Take profit pas di likuiditas internal.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -288,7 +288,7 @@ INSERT INTO public.trades (
   2634, 2627, 2650.5, 2650.5,
   0.5, 350, -3.5,
   165, -12, 174, 2.36, 'win', 525,
-  ARRAY['London Sweep', 'Order Block M15']::text[], 'Tenang & Disiplin',
+  ARRAY['Retest Break of Structure', 'Momentum Candle']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'Sweep Asia low lalu mitigasi OB M15', 'Entry presisi tanpa drawdown berlebih.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -322,7 +322,7 @@ INSERT INTO public.trades (
   153.85, 154.08, 153.35, 154.08,
   1.2, 270, -3,
   -23, -23, 6, -1, 'loss', -270,
-  ARRAY['Supply / Demand']::text[], 'Ragu-ragu',
+  ARRAY['Supply & Demand']::text[], 'Ragu-ragu',
   true, true, true, true, true,
   'B', 'Breakout kuat mengalahkan area supply', 'Risiko terjaga dengan baik.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -339,7 +339,7 @@ INSERT INTO public.trades (
   1.053, 1.0548, 1.049, 1.049,
   1.7, 306, -4,
   40, -6, 43, 2.24, 'win', 485,
-  ARRAY['London Sweep', 'Supply / Demand']::text[], 'Tenang & Disiplin',
+  ARRAY['Retest Break of Structure', 'Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'Sweep high London ke zona supply H4', 'Eksekusi sesuai playbook.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -356,7 +356,7 @@ INSERT INTO public.trades (
   1.264, 1.262, 1.2682, 1.262,
   1.95, 390, -4.5,
   -20, -20, 8, -1, 'loss', -390,
-  ARRAY['H1 FVG']::text[], 'Ragu-ragu',
+  ARRAY['Supply & Demand']::text[], 'Ragu-ragu',
   true, true, true, true, true,
   'A', 'FVG H1 ditembus impulsif sesi NY', 'Berhenti trading hari itu sesuai batas harian pribadi.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -373,7 +373,7 @@ INSERT INTO public.trades (
   21120, 21075, 21220, 21220,
   0.4, 180, -2.5,
   100, -12, 112, 2.22, 'win', 400,
-  ARRAY['Order Block M15', 'Break of Structure']::text[], 'Tenang & Disiplin',
+  ARRAY['Momentum Candle', 'Break of Structure']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'Retest OB M15 setelah pembukaan Wall Street', 'Eksekusi konsisten.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -390,7 +390,7 @@ INSERT INTO public.trades (
   2662, 2655, 2676.8, 2676.8,
   0.42, 294, -2,
   148, -9, 155, 2.12, 'win', 625,
-  ARRAY['London Sweep']::text[], 'Percaya Diri',
+  ARRAY['Retest Break of Structure']::text[], 'Percaya Diri',
   true, true, true, true, true,
   'A', 'Sweep low Asia pembukaan London', 'Setup favorit pada emas.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -407,7 +407,7 @@ INSERT INTO public.trades (
   2690, 2698, 2673, 2673,
   0.3, 220, -3.5,
   170, -15, 185, 2.12, 'win', 465,
-  ARRAY['Supply / Demand', 'H1 FVG']::text[], 'Tenang & Disiplin',
+  ARRAY['Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A', 'Rejeksi supply HTF + konfirmasi bearish engulfing', 'Target tercapai sebelum sesi tutup.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -424,7 +424,7 @@ INSERT INTO public.trades (
   1.051, 1.0496, 1.054, 1.054,
   0.8, 112, -2.5,
   30, -4, 33, 2.14, 'win', 240,
-  ARRAY['H1 FVG']::text[], 'Tenang & Disiplin',
+  ARRAY['Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A', 'Trade pembuka akun The5ers High Stakes', 'Awal yang disiplin.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -458,7 +458,7 @@ INSERT INTO public.trades (
   1.0558, 1.0574, 1.0522, 1.0522,
   1.6, 256, -4,
   36, -5, 38, 2.25, 'win', 575,
-  ARRAY['London Sweep', 'H1 FVG']::text[], 'Tenang & Disiplin',
+  ARRAY['Retest Break of Structure', 'Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'Sweep high sesi Asia pada EURUSD', 'Konfluensi sangat solid.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -475,7 +475,7 @@ INSERT INTO public.trades (
   1.275, 1.2736, 1.278, 1.2736,
   1.5, 210, -3.5,
   -14, -14, 4, -1, 'loss', -210,
-  ARRAY['Order Block M15']::text[], 'Ragu-ragu',
+  ARRAY['Momentum Candle']::text[], 'Ragu-ragu',
   true, true, true, true, true,
   'B', 'OB M15 gagal menahan tekanan jual dolar', 'Loss sesuai risiko rencana.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -492,7 +492,7 @@ INSERT INTO public.trades (
   2638, 2631, 2652, 2652,
   0.4, 280, -2.8,
   140, -10, 148, 2, 'win', 310,
-  ARRAY['London Sweep', 'Order Block M15']::text[], 'Tenang & Disiplin',
+  ARRAY['Retest Break of Structure', 'Momentum Candle']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A', 'Rejeksi likuiditas bawah sesi London', 'Eksekusi tepat waktu.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -526,7 +526,7 @@ INSERT INTO public.trades (
   21380, 21440, 21250, 21440,
   0.6, 360, -2.4,
   -60, -60, 12, -1, 'loss', -360,
-  ARRAY['Supply / Demand']::text[], 'Revenge',
+  ARRAY['Supply & Demand']::text[], 'Revenge',
   true, true, true, false, false,
   'D', 'Mencoba menangkap pucuk di indeks kuat', 'Jangan pernah short indeks saat tren H4 sangat bullish.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -543,7 +543,7 @@ INSERT INTO public.trades (
   1.0505, 1.049, 1.0535, 1.049,
   2.1, 320, -3,
   -15, -15, 4, -1, 'loss', -320,
-  ARRAY['H1 FVG']::text[], 'Ragu-ragu',
+  ARRAY['Supply & Demand']::text[], 'Ragu-ragu',
   true, true, true, true, true,
   'B', 'FVG H1 gagal menahan tekanan rilis NFP', 'Hindari entry mendekati data tenaga kerja AS.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -560,7 +560,7 @@ INSERT INTO public.trades (
   149.9, 150.15, 149.4, 150.15,
   1.2, 225, -3,
   -25, -25, 6, -1, 'loss', -225,
-  ARRAY['Order Block M15']::text[], 'Ragu-ragu',
+  ARRAY['Momentum Candle']::text[], 'Ragu-ragu',
   true, true, true, true, true,
   'B', 'OB M15 ditembus news Jepang minor', 'Catat jadwal rilis ekonomi Asia.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -577,7 +577,7 @@ INSERT INTO public.trades (
   2639, 2632, 2655, 2655,
   0.45, 315, -3,
   160, -8, 170, 2.29, 'win', 720,
-  ARRAY['H1 FVG', 'Order Block M15']::text[], 'Tenang & Disiplin',
+  ARRAY['Supply & Demand', 'Momentum Candle']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'Mitigasi FVG H1 overlap London-NY', 'Momentum sangat kuat sesuai bias harian.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -594,7 +594,7 @@ INSERT INTO public.trades (
   1.2665, 1.265, 1.2698, 1.2698,
   1.2, 180, -3.5,
   33, -4, 36, 2.2, 'win', 250,
-  ARRAY['London Sweep']::text[], 'Tenang & Disiplin',
+  ARRAY['Retest Break of Structure']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A', 'Sweep low Asia sesi London', 'Sangat rapi.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -628,7 +628,7 @@ INSERT INTO public.trades (
   2630, 2623.5, 2644, 2644,
   0.4, 260, -2.8,
   140, -7, 148, 2.15, 'win', 560,
-  ARRAY['London Sweep', 'H1 FVG']::text[], 'Tenang & Disiplin',
+  ARRAY['Retest Break of Structure', 'Supply & Demand']::text[], 'Tenang & Disiplin',
   true, true, true, true, true,
   'A+', 'Hari pertama FTMO 100K Phase 1', 'Pembukaan challenge yang sangat tenang dan disiplin.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -645,7 +645,7 @@ INSERT INTO public.trades (
   1.2645, 1.2665, 1.2605, 1.2665,
   1.8, 360, -4,
   -20, -20, 5, -1, 'loss', -360,
-  ARRAY['Supply / Demand']::text[], 'FOMO',
+  ARRAY['Supply & Demand']::text[], 'FOMO',
   true, true, true, false, true,
   'C', 'Overtrade setelah profit sesi London', 'Berhenti setelah target harian sesi London tercapai.'
 ) ON CONFLICT (id) DO NOTHING;
@@ -679,7 +679,7 @@ INSERT INTO public.trades (
   149.7, 149.5, 150.15, 149.5,
   1, 185, -2.5,
   -20, -20, 6, -1, 'loss', -185,
-  ARRAY['Order Block M15']::text[], 'Ragu-ragu',
+  ARRAY['Momentum Candle']::text[], 'Ragu-ragu',
   true, true, true, true, true,
   'B', 'Reaksi lemah pada order block USDJPY', 'Evaluasi kembali momentum dolar saat sesi NY.'
 ) ON CONFLICT (id) DO NOTHING;

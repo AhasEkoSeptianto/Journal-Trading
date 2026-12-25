@@ -4,6 +4,13 @@ import React, { useState } from 'react';
 import type { PropAccount } from '@/lib/types';
 import { api } from '@/lib/api';
 
+const SETUP_OPTIONS = [
+  'Break of Structure',
+  'Retest Break of Structure',
+  'Supply & Demand',
+  'Momentum Candle',
+];
+
 interface QuickLogModalProps {
   open: boolean;
   accounts: PropAccount[];
@@ -21,11 +28,18 @@ export default function QuickLogModal({
   const [direction, setDirection] = useState<'BUY' | 'SELL'>('BUY');
   const [accountId, setAccountId] = useState(accounts[0]?.id || '');
   const [netPnl, setNetPnl] = useState('540.00');
+  const [setupTags, setSetupTags] = useState<string[]>(['Break of Structure']);
   const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   if (!open) return null;
+
+  function toggleTag(tag: string) {
+    setSetupTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -52,7 +66,7 @@ export default function QuickLogModal({
         outcome,
         net_pnl: pnlNum,
         rr_ratio: outcome === 'win' ? 2.0 : outcome === 'loss' ? -1.0 : 0.0,
-        setup_tags: ['London Sweep'],
+        setup_tags: setupTags,
         emotion: 'Tenang & Disiplin',
         notes: notes.trim() || 'Input cepat dari Dashboard',
       });
@@ -160,16 +174,41 @@ export default function QuickLogModal({
             </div>
           </div>
 
+          <div className="flex flex-col gap-2">
+            <span className="font-label text-label-md text-dark-on-surface">
+              Konfluensi / Setup
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {SETUP_OPTIONS.map((tag) => {
+                const active = setupTags.includes(tag);
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => toggleTag(tag)}
+                    className={`px-2.5 py-1 rounded-full font-label text-label-sm transition-colors ${
+                      active
+                        ? 'bg-dark-primary text-dark-on-primary'
+                        : 'bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface'
+                    }`}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="flex flex-col gap-1.5">
             <label htmlFor="quick-notes" className="font-label text-label-md text-dark-on-surface">
-              Setup &amp; Catatan Eksekusi
+              Catatan Eksekusi
             </label>
             <input
               id="quick-notes"
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Contoh: Sweep likuiditas sesi London, sesuai rencana"
+              placeholder="Contoh: Retest BOS di area Supply & Demand, momentum kuat"
               required
               className="rounded border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface font-body text-body-md focus:border-dark-primary focus:ring-dark-primary"
             />

@@ -12,11 +12,10 @@ import {
 } from '@/lib/format';
 
 const SETUP_OPTIONS = [
-  'London Sweep',
-  'H1 FVG',
   'Break of Structure',
-  'Order Block M15',
-  'Supply / Demand',
+  'Retest Break of Structure',
+  'Supply & Demand',
+  'Momentum Candle',
 ];
 
 interface TradeEntryFormProps {
@@ -75,7 +74,7 @@ export default function TradeEntryForm({ trade }: TradeEntryFormProps) {
     trade ? String(trade.net_pnl) : '1140.00'
   );
   const [selectedTags, setSelectedTags] = useState<string[]>(
-    trade ? trade.setup_tags || [] : ['London Sweep', 'H1 FVG']
+    trade ? trade.setup_tags || [] : ['Break of Structure', 'Retest Break of Structure']
   );
   const [emotion, setEmotion] = useState(trade?.emotion || 'Tenang & Disiplin');
   const [ruleRisk, setRuleRisk] = useState(trade?.rule_risk_under_1pct ?? true);
@@ -92,7 +91,7 @@ export default function TradeEntryForm({ trade }: TradeEntryFormProps) {
   const [notes, setNotes] = useState(
     trade
       ? trade.notes || ''
-      : 'Menunggu sweep likuiditas sesi London di area H1 FVG, entry setelah candle konfirmasi M15 ditutup kuat.'
+      : 'Break of Structure terkonfirmasi, retest area Supply & Demand dengan Momentum Candle.'
   );
   const [reviewNotes, setReviewNotes] = useState(
     trade ? trade.review_notes || '' : ''
@@ -621,7 +620,7 @@ export default function TradeEntryForm({ trade }: TradeEntryFormProps) {
                   Konfluensi / Setup
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  {SETUP_OPTIONS.map((tag) => {
+                  {Array.from(new Set([...SETUP_OPTIONS, ...selectedTags])).map((tag) => {
                     const active = selectedTags.includes(tag);
                     return (
                       <button
