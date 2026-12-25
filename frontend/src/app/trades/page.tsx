@@ -167,6 +167,9 @@ export default function TradesLogPage() {
                 <th className="px-5 py-3.5 text-right text-dark-on-surface-variant font-label text-label-md">
                   Net PnL
                 </th>
+                <th className="px-5 py-3.5 text-center text-dark-on-surface-variant font-label text-label-md">
+                  Aksi
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-dark-surface-container">
@@ -241,6 +244,18 @@ export default function TradesLogPage() {
                     >
                       {formatUsd(trade.net_pnl, true)}
                     </td>
+                    <td className="px-5 py-4 text-center whitespace-nowrap">
+                      <Link
+                        href={`/trades/${trade.id}/edit`}
+                        aria-label={`Edit ${trade.trade_code}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container font-label text-label-sm transition-colors"
+                      >
+                        <span className="material-symbols-outlined text-base" aria-hidden="true">
+                          edit
+                        </span>
+                        <span>Edit</span>
+                      </Link>
+                    </td>
                   </tr>
                 );
               })}
@@ -248,7 +263,7 @@ export default function TradesLogPage() {
               {!loading && trades.length === 0 && (
                 <tr>
                   <td
-                    colSpan={8}
+                    colSpan={9}
                     className="px-5 py-10 text-center text-dark-on-surface-variant font-body text-body-md"
                   >
                     Tidak ada transaksi yang sesuai filter.

@@ -388,6 +388,7 @@ async function updateTrade(id, payload) {
   if (!existing) return null;
 
   const allowed = [
+    'account_id',
     'pair',
     'direction',
     'session',
@@ -418,9 +419,58 @@ async function updateTrade(id, payload) {
     'review_notes',
   ];
 
+  const numericFields = new Set([
+    'entry_price',
+    'stop_loss',
+    'take_profit',
+    'exit_price',
+    'lot_size',
+    'risk_amount',
+    'commission_swap',
+    'pips',
+    'mae_pips',
+    'mfe_pips',
+    'rr_ratio',
+    'net_pnl',
+  ]);
+
   const patch = {};
   for (const key of allowed) {
-    if (payload[key] !== undefined) patch[key] = payload[key];
+    if (payload[key] !== undefined) {
+      if (numericFields.has(key)) {
+        patch[key] = payload[key] === null || payload[key] === '' ? null : Number(payload[key]);
+      } else {
+        patch[key] = payload[key];
+      }
+    }
+  }
+
+  if (patch.account_id !== undefined) {
+    const account = await getAccountByIdOrSlug(patch.account_id);
+    if (!account) {
+      const err = new Error('Akun prop firm tidak ditemukan');
+      err.statusCode = 400;
+      throw err;
+    }
+    patch.account_id = account.id;
+  }
+
+  if (patch.pair !== undefined) {
+    patch.pair = String(patch.pair).trim().toUpperCase();
+  }
+
+  if (patch.direction !== undefined) {
+    patch.direction = patch.direction === 'SELL' ? 'SELL' : 'BUY';
+  }
+
+  if (patch.entry_time) {
+    patch.entry_time = new Date(patch.entry_time).toISOString();
+  }
+  if (patch.exit_time) {
+    patch.exit_time = new Date(patch.exit_time).toISOString();
+  } else if (patch.outcome === 'open') {
+    patch.exit_time = null;
+    patch.exit_price = null;
   }
 
   const mergedFlags = {

@@ -141,13 +141,13 @@ export default function TradeDetailPage() {
               </div>
 
               <Link
-                href="/trades/new"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant font-label text-label-lg hover:bg-dark-surface-container transition-colors shrink-0"
+                href={`/trades/${trade.id}/edit`}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors shrink-0"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   edit
                 </span>
-                <span>Catat Trade Baru</span>
+                <span>Edit Transaksi</span>
               </Link>
             </div>
           )}
