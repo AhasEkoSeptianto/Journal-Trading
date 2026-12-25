@@ -92,6 +92,7 @@ export interface Trade {
   discipline_grade: string;
   notes: string;
   review_notes: string;
+  entry_images?: string[];
 }
 
 export interface DashboardSummary {

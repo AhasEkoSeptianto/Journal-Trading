@@ -159,3 +159,6 @@ cd frontend && npm run dev
 | `DELETE` | `/api/trades/:id` | Hapus transaksi |
 | `GET` | `/api/calendar?year=2026&month=12&account=all` | Kalender PnL bulanan & ringkasan mingguan |
 | `GET` | `/api/analytics?account=all` | Evaluasi setup, pair, sesi, emosi, aturan, & grade disiplin |
+| `GET` | `/api/uploads/status` | Status konfigurasi Cloudinary upload gambar |
+| `POST` | `/api/uploads/image` | Upload screenshot alasan entry (`multipart/form-data`, field `file`, max 5 MB) ke Cloudinary |
+| `DELETE` | `/api/uploads/image` | Hapus gambar Cloudinary berdasarkan `public_id` |

@@ -13,6 +13,7 @@ const accountsRoutes = require('./routes/accounts');
 const tradesRoutes = require('./routes/trades');
 const calendarRoutes = require('./routes/calendar');
 const analyticsRoutes = require('./routes/analytics');
+const uploadsRoutes = require('./routes/uploads');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -73,6 +74,7 @@ app.use('/api/accounts', accountsRoutes);
 app.use('/api/trades', tradesRoutes);
 app.use('/api/calendar', calendarRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/uploads', uploadsRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

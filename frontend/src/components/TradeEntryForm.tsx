@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
+import EntryImagesUploader from '@/components/EntryImagesUploader';
 import type { PropAccount, Trade } from '@/lib/types';
 import {
   formatUsd,
@@ -95,6 +96,9 @@ export default function TradeEntryForm({ trade }: TradeEntryFormProps) {
   );
   const [reviewNotes, setReviewNotes] = useState(
     trade ? trade.review_notes || '' : ''
+  );
+  const [entryImages, setEntryImages] = useState<string[]>(
+    trade ? trade.entry_images || [] : []
   );
 
   const [saving, setSaving] = useState(false);
@@ -200,6 +204,7 @@ export default function TradeEntryForm({ trade }: TradeEntryFormProps) {
         rule_no_revenge: ruleNoRevenge,
         notes: notes.trim(),
         review_notes: isEdit ? reviewNotes.trim() : notes.trim(),
+        entry_images: entryImages,
       };
 
       if (isEdit && trade) {
@@ -724,6 +729,13 @@ export default function TradeEntryForm({ trade }: TradeEntryFormProps) {
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Tuliskan alasan entry, konfirmasi timeframe, dan ringkasan eksekusi..."
                   className="rounded border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface font-body text-body-md focus:border-dark-primary focus:ring-dark-primary"
+                />
+              </div>
+
+              <div className="pt-2 border-t border-dark-surface-container">
+                <EntryImagesUploader
+                  images={entryImages}
+                  onChange={setEntryImages}
                 />
               </div>
 

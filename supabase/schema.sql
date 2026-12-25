@@ -69,6 +69,7 @@ create table if not exists public.trades (
   discipline_grade text not null default 'A' check (discipline_grade in ('A+', 'A', 'B', 'C', 'D')),
   notes text not null default '',
   review_notes text not null default '',
+  entry_images text[] not null default '{}',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

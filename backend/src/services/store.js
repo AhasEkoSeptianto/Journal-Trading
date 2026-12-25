@@ -365,14 +365,32 @@ async function createTrade(payload) {
     discipline_grade: payload.discipline_grade || computeDisciplineGrade(flags),
     notes: String(payload.notes || '').trim(),
     review_notes: String(payload.review_notes || payload.notes || '').trim(),
+    entry_images: Array.isArray(payload.entry_images)
+      ? payload.entry_images.filter((u) => typeof u === 'string' && u.trim())
+      : [],
   };
 
   if (isSupabaseConfigured) {
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from('trades')
       .insert(record)
       .select()
       .single();
+    if (error && String(error.message || '').includes('entry_images')) {
+      if (record.entry_images.length > 0) {
+        const err = new Error(
+          'Kolom entry_images belum ada di Supabase. Jalankan file supabase/migrate_entry_images.sql di SQL Editor Supabase terlebih dahulu.'
+        );
+        err.statusCode = 400;
+        throw err;
+      }
+      const { entry_images: _omit, ...withoutImages } = record;
+      ({ data, error } = await supabase
+        .from('trades')
+        .insert(withoutImages)
+        .select()
+        .single());
+    }
     if (error) throw error;
     return data;
   }
@@ -417,6 +435,7 @@ async function updateTrade(id, payload) {
     'discipline_grade',
     'notes',
     'review_notes',
+    'entry_images',
   ];
 
   const numericFields = new Set([
@@ -463,6 +482,12 @@ async function updateTrade(id, payload) {
     patch.direction = patch.direction === 'SELL' ? 'SELL' : 'BUY';
   }
 
+  if (patch.entry_images !== undefined) {
+    patch.entry_images = Array.isArray(patch.entry_images)
+      ? patch.entry_images.filter((u) => typeof u === 'string' && u.trim())
+      : [];
+  }
+
   if (patch.entry_time) {
     patch.entry_time = new Date(patch.entry_time).toISOString();
   }
@@ -485,12 +510,28 @@ async function updateTrade(id, payload) {
   }
 
   if (isSupabaseConfigured) {
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from('trades')
       .update(patch)
       .eq('id', existing.id)
       .select()
       .single();
+    if (error && String(error.message || '').includes('entry_images')) {
+      if ((patch.entry_images || []).length > 0) {
+        const err = new Error(
+          'Kolom entry_images belum ada di Supabase. Jalankan file supabase/migrate_entry_images.sql di SQL Editor Supabase terlebih dahulu.'
+        );
+        err.statusCode = 400;
+        throw err;
+      }
+      const { entry_images: _omit, ...withoutImages } = patch;
+      ({ data, error } = await supabase
+        .from('trades')
+        .update(withoutImages)
+        .eq('id', existing.id)
+        .select()
+        .single());
+    }
     if (error) throw error;
     return data;
   }

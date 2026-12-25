@@ -27,6 +27,7 @@ export default function TradeDetailPage() {
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState(false);
   const [error, setError] = useState('');
+  const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
 
   const loadTrade = useCallback(async () => {
     setLoading(true);
@@ -486,11 +487,70 @@ export default function TradeDetailPage() {
                     </div>
                   </form>
                 </article>
+
+                {/* Screenshot Alasan Entry (Cloudinary Gallery) */}
+                {(trade.entry_images || []).length > 0 && (
+                  <article className="bg-dark-surface-container-lowest rounded-md p-6 flex flex-col gap-4">
+                    <header className="flex items-center justify-between gap-2">
+                      <h2 className="font-headline text-title-lg text-dark-on-surface">
+                        Screenshot Alasan Entry
+                      </h2>
+                      <span className="font-label text-label-sm text-dark-on-surface-variant tabular-nums">
+                        {trade.entry_images!.length} gambar
+                      </span>
+                    </header>
+                    <div className="grid grid-cols-2 gap-3">
+                      {trade.entry_images!.map((url, idx) => (
+                        <button
+                          key={`${url}-${idx}`}
+                          type="button"
+                          onClick={() => setLightboxUrl(url)}
+                          className="rounded overflow-hidden border border-dark-surface-container-high bg-dark-surface-container-low aspect-video hover:border-dark-primary transition-colors"
+                          title="Klik untuk memperbesar"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={url}
+                            alt={`Screenshot alasan entry ${idx + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </article>
+                )}
               </div>
             </section>
           </>
         )}
       </div>
+
+      {lightboxUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-dark-surface-container-lowest/90 flex items-center justify-center p-4"
+          onClick={() => setLightboxUrl(null)}
+        >
+          <div
+            className="relative max-w-5xl max-h-[90vh] w-full flex flex-col items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxUrl(null)}
+              aria-label="Tutup pratinjau"
+              className="self-end w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center"
+            >
+              <span className="material-symbols-outlined">close</span>
+            </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={lightboxUrl}
+              alt="Pratinjau screenshot alasan entry"
+              className="max-h-[82vh] w-auto rounded-md border border-dark-surface-container-high object-contain"
+            />
+          </div>
+        </div>
+      )}
     </AppShell>
   );
 }

@@ -122,4 +122,38 @@ export const api = {
       `/api/analytics?account=${encodeURIComponent(account)}`
     );
   },
+  getUploadStatus() {
+    return request<{
+      configured: boolean;
+      provider: string;
+      max_file_size_mb: number;
+      folder: string;
+    }>('/api/uploads/status');
+  },
+  async uploadImage(file: File) {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await fetch(`${API_BASE_URL}/api/uploads/image`, {
+      method: 'POST',
+      body: formData,
+    });
+    if (!res.ok) {
+      let message = `Gagal mengunggah gambar (${res.status})`;
+      try {
+        const data = await res.json();
+        if (data?.error) message = data.error;
+      } catch {
+        // ignore json parse error
+      }
+      throw new Error(message);
+    }
+    return res.json() as Promise<{
+      url: string;
+      public_id: string;
+      width: number;
+      height: number;
+      format: string;
+      bytes: number;
+    }>;
+  },
 };
